@@ -18,6 +18,11 @@ export async function logout() {
   return response.data;
 }
 
+export async function userData() {
+  const response = await api.get('/auth/user');
+  return response.data;
+}
+
 export function useLogin() {
   return useMutation({
     mutationFn: (data: LoginDTO) => login(data),
@@ -36,5 +41,11 @@ export function useLogout() {
     onError: () => {
       toast.error('登出失敗');
     },
+  });
+}
+
+export function useUserData() {
+  return useMutation({
+    mutationFn: userData,
   });
 }

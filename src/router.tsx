@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import Home from './pages/Home/Home';
 import App from './App';
+import routerGuardLoader from './components/Loader/routerGuardLoader';
 
 export const router = createBrowserRouter([
   {
@@ -12,8 +13,13 @@ export const router = createBrowserRouter([
         Component: Home,
       },
       {
-        path: 'admin',
-        element: <h1>admin</h1>,
+        loader: routerGuardLoader,
+        children: [
+          {
+            path: 'admin',
+            element: <h1>admin</h1>,
+          },
+        ],
       },
     ],
   },
