@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { api } from './api';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
@@ -45,7 +45,10 @@ export function useLogout() {
 }
 
 export function useUserData() {
-  return useMutation({
-    mutationFn: userData,
+  return useQuery({
+    queryFn: userData,
+    queryKey: ['auth', 'user'],
+    staleTime: 0,
+    gcTime: 0,
   });
 }

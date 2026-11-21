@@ -1,5 +1,5 @@
 import { Button, Modal } from 'react-bootstrap';
-import { useLogout } from '../../../api/auth';
+import { useLogout } from '../../../../api/auth';
 
 interface LogoutModal {
   show: boolean;

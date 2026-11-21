@@ -1,9 +1,11 @@
 import { Alert, Col, Container, Row } from 'react-bootstrap';
 import LoginForm from './components/LoginForm';
+import CustomNavbar from '../../components/Navbar/CustomNavbar/CustomNavbar';
 
 export default function Home() {
   return (
     <div style={{ height: '90vh' }}>
+      <CustomNavbar/>
       <Container className="h-100">
         <Row className="h-100">
           <Col xs={7} className="d-flex flex-column justify-content-center">
