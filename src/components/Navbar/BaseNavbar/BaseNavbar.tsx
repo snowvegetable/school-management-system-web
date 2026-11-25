@@ -24,7 +24,7 @@ export default function BaseNavbar({ children, navList }: BaseNavbarProps) {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
             {navList?.map((item) => (
-              <Nav.Link as={Link} to={item.to}>
+              <Nav.Link as={Link} to={item.to} key={item.to}>
                 {item.title}
               </Nav.Link>
             ))}

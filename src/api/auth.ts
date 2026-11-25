@@ -2,6 +2,32 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { api } from './api';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
+import { Roles, type Role } from '../constants/roles';
+
+interface RolesData {
+  id: string;
+  name: string;
+  level: number;
+}
+
+interface UserData {
+  name: string;
+  email: string;
+  phone_number: string;
+  mailing_address: string;
+  roles: RolesData[];
+}
+
+interface GetTeacherListResponse {
+  message: string;
+  data: UserData[];
+  meta: {
+    current_page: number;
+    per_page: number;
+    total: number;
+    last_page: number;
+  };
+}
 
 export interface LoginDTO {
   email: string;
@@ -23,9 +49,51 @@ export async function userData() {
   return response.data;
 }
 
+export async function getTeacherList(page: number) {
+  const response = await api.get<GetTeacherListResponse>('/teacher', {
+    params: {
+      per_page: 10,
+      page,
+    },
+  });
+
+  return response.data;
+}
+
+export async function getStudentList(page: number) {
+  const response = await api.get<GetTeacherListResponse>('/student', {
+    params: {
+      per_page: 10,
+      page,
+    },
+  });
+
+  return response.data;
+}
+
 export function useLogin() {
+  const navigate = useNavigate();
+
   return useMutation({
     mutationFn: (data: LoginDTO) => login(data),
+    onSuccess: (response) => {
+      switch (response.roles.name as Role) {
+        case Roles.ADMIN:
+          navigate('/admin');
+          break;
+        case Roles.TEACHER:
+          navigate('/teacher');
+          break;
+        case Roles.STUDENT:
+          navigate('/student');
+          break;
+      }
+
+      toast.success('登入成功');
+    },
+    onError: () => {
+      toast.error('帳號或密碼錯誤');
+    },
   });
 }
 
@@ -50,5 +118,19 @@ export function useUserData() {
     queryKey: ['auth', 'user'],
     staleTime: 0,
     gcTime: 0,
+  });
+}
+
+export function useGetTeacherList(page: number) {
+  return useQuery({
+    queryKey: ['teacher', 'page', page],
+    queryFn: () => getTeacherList(page),
+  });
+}
+
+export function useGetStudentList(page: number) {
+  return useQuery({
+    queryKey: ['student', 'page', page],
+    queryFn: () => getStudentList(page),
   });
 }
