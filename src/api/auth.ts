@@ -4,13 +4,13 @@ import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { Roles, type Role } from '../constants/roles';
 
-interface RolesData {
+export interface RolesData {
   id: string;
   name: string;
   level: number;
 }
 
-interface UserData {
+export interface UserData {
   name: string;
   email: string;
   phone_number: string;
@@ -18,7 +18,7 @@ interface UserData {
   roles: RolesData[];
 }
 
-interface GetTeacherListResponse {
+export interface GetTeacherListResponse {
   message: string;
   data: UserData[];
   meta: {
@@ -123,14 +123,14 @@ export function useUserData() {
 
 export function useGetTeacherList(page: number) {
   return useQuery({
-    queryKey: ['teacher', 'page', page],
+    queryKey: ['teacher', 'page', { page }],
     queryFn: () => getTeacherList(page),
   });
 }
 
 export function useGetStudentList(page: number) {
   return useQuery({
-    queryKey: ['student', 'page', page],
+    queryKey: ['student', 'page', { page }],
     queryFn: () => getStudentList(page),
   });
 }

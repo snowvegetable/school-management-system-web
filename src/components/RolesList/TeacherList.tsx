@@ -1,32 +1,28 @@
-import { Table } from 'react-bootstrap';
 import { useGetTeacherList } from '../../api/auth';
+import { useSearchParams } from 'react-router';
+import UserListTable from '../UserListTable/UserListTable';
+import CustomPagination from '../CustomPagination/CustomPagination';
 
 export default function TeacherList() {
-  const { data } = useGetTeacherList(1);
-  const teacherList = data?.data;
+  const [searchParams] = useSearchParams();
+  const currentPage = Math.max(1, Number(searchParams.get('page')));
+
+  const { data, isPending, isError } = useGetTeacherList(currentPage);
+
+  if (isPending) {
+    return <div>載入中...</div>;
+  }
+
+  if (isError) {
+    return <div>取得資料失敗</div>;
+  }
+
+  const teacherList = data.data;
 
   return (
-    <Table>
-      <thead>
-        <tr>
-          <th>姓名</th>
-          <th>帳號</th>
-          <th>電話號碼</th>
-          <th>通訊地址</th>
-          <th>操作</th>
-        </tr>
-      </thead>
-      <tbody>
-        {teacherList?.map((item) => (
-          <tr>
-            <td>{item.name}</td>
-            <td>{item.email}</td>
-            <td>{item.phone_number}</td>
-            <td>{item.mailing_address}</td>
-            <td></td>
-          </tr>
-        ))}
-      </tbody>
-    </Table>
+    <div>
+      <UserListTable userList={teacherList} />
+      <CustomPagination paginationLingth={6} lastPage={data.meta.last_page} />
+    </div>
   );
 }
