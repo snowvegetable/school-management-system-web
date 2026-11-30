@@ -21,8 +21,8 @@ export default function TeacherList() {
 
   return (
     <div>
-      <UserListTable userList={teacherList} />
       <CustomPagination paginationLingth={6} lastPage={data.meta.last_page} />
+      <UserListTable userList={teacherList} />
     </div>
   );
 }
