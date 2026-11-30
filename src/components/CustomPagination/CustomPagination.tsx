@@ -2,18 +2,18 @@ import { Pagination } from 'react-bootstrap';
 import { useSearchParams } from 'react-router';
 
 interface CustomPaginationProps {
-  paginationLength: number;
+  paginationLingth: number;
   lastPage: number;
 }
 
 export default function CustomPagination({
-  paginationLength,
+  paginationLingth,
   lastPage,
 }: CustomPaginationProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const currentPage = Number(searchParams.get('page')) || 1;
 
-  const start = Math.max(1, currentPage - paginationLength + 1);
+  const start = Math.max(1, currentPage - paginationLingth + 1);
 
   const onFirst = () => {
     setSearchParams({
@@ -46,7 +46,7 @@ export default function CustomPagination({
       <Pagination.First onClick={onFirst} />
       <Pagination.Prev onClick={onPrev} />
 
-      {Array.from({ length: paginationLength }, (_, index) => {
+      {Array.from({ length: paginationLingth }, (_, index) => {
         const page = start + index;
 
         return (

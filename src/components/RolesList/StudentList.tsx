@@ -20,7 +20,7 @@ export default function StudentList() {
 
   return (
     <div>
-      <CustomPagination paginationLength={6} lastPage={data.meta.last_page} />
+      <CustomPagination paginationLingth={6} lastPage={data.meta.last_page} />
       <UserListTable userList={studentList} />
     </div>
   );
