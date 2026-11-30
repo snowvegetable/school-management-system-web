@@ -36,6 +36,7 @@ export interface LoginDTO {
 }
 
 export interface EditUserDTO {
+  id: string;
   name: string;
   email: string;
   phone: string;
@@ -80,12 +81,12 @@ export async function getStudentList(page: number) {
 }
 
 export async function editUser(editUserDTO: EditUserDTO) {
-  const response = await api.put("/user", editUserDTO);
+  const response = await api.put(`/user/${editUserDTO.id}`, editUserDTO);
   return response.data;
 }
 
 export async function deleteUser(userId: string) {
-  const response = await api.delete(`/user/delete/${userId}`);
+  const response = await api.delete(`/user/${userId}`);
   return response.data;
 }
 
@@ -166,6 +167,23 @@ export function useDeleteUser() {
     },
     onError: () => {
       toast.error("刪除失敗");
+    }
+  });
+}
+
+export function useEditUser() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (userData: EditUserDTO) => editUser(userData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["user", "list"]
+      });
+
+      toast.success("編輯成功");
+    },
+    onError: () => {
+      toast.error("編輯失敗");
     }
   });
 }

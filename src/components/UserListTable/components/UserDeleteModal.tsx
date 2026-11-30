@@ -15,7 +15,6 @@ export function UserDeleteModal({ userId }: UserDeleteModalProps) {
 
   const onDelete = (userId: string) => {
     deleteUserMutation.mutate(userId);
-    console.log(userId);
     onClose();
   };
 

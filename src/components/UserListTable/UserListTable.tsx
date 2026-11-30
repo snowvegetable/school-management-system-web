@@ -1,19 +1,13 @@
-import { Button, Table } from "react-bootstrap";
+import { Table } from "react-bootstrap";
 import { type UserData } from "../../api/auth";
-import { useState } from "react";
-import { UserEditModal } from "./components/UserEditModal.tsx";
 import { UserDeleteModal } from "./components/UserDeleteModal.tsx";
+import { UserEditModal } from "./components/UserEditModal.tsx";
 
 interface UserListTableProp {
   userList: UserData[];
 }
 
 export default function UserListTable({ userList }: UserListTableProp) {
-  const [showUserEditModal, setShowUserEditModal] = useState(false);
-
-  const onCloseUserEditModal = () => setShowUserEditModal(false);
-  const onShowUserEditModal = () => setShowUserEditModal(true);
-
   return (
     <>
       <Table>
@@ -35,13 +29,7 @@ export default function UserListTable({ userList }: UserListTableProp) {
               <td>{item.mailing_address}</td>
               <td>
                 <div className={"d-flex flex-row gap-3"}>
-                  <Button
-                    variant={"success"}
-                    onClick={onShowUserEditModal}
-                    className={"text-nowrap"}
-                  >
-                    編輯
-                  </Button>
+                  <UserEditModal userData={item} />
                   <UserDeleteModal userId={item.id} />
                 </div>
               </td>
@@ -49,12 +37,6 @@ export default function UserListTable({ userList }: UserListTableProp) {
           ))}
         </tbody>
       </Table>
-
-      <UserEditModal
-        show={showUserEditModal}
-        handleClose={onCloseUserEditModal}
-      />
-
     </>
   );
 }
