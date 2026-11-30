@@ -1,13 +1,10 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Button, Card, Col, Form } from 'react-bootstrap';
 import { useLogin, type LoginDTO } from '../../../api/auth';
-import { useNavigate } from 'react-router';
-import { toast } from 'react-toastify';
 
 export default function LoginForm() {
   const [validated, setValidated] = useState(false);
   const loginMutation = useLogin();
-  const navigate = useNavigate();
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -25,24 +22,7 @@ export default function LoginForm() {
     };
 
     loginMutation.mutate(data, {
-      onSuccess: (response) => {
-        switch (response.roles) {
-          case 'admin':
-            navigate('/admin');
-
-            break;
-          case 'teacher':
-            navigate('/teacher');
-            break;
-          case 'student':
-            navigate('/student');
-            break;
-        }
-
-        toast.success('登入成功');
-      },
       onError: () => {
-        toast.error('帳號或密碼錯誤');
         setValidated(false);
       },
     });

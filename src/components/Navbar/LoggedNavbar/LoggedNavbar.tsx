@@ -8,11 +8,12 @@ export default function LoggedNavbar() {
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
+
   const { data } = useUserData();
 
   return (
     <BaseNavbar>
-      <NavDropdown title={data.user.roles}>
+      <NavDropdown title={data?.user.name}>
         <NavDropdown.Item href="/profile">個人資料</NavDropdown.Item>
         <NavDropdown.Item onClick={handleShow}>登出</NavDropdown.Item>
       </NavDropdown>
