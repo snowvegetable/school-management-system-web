@@ -13,6 +13,7 @@ import { StudentLayout } from "./pages/Student/StudentLayout.tsx";
 import { ProfileLayout } from "./pages/Profile/ProfileLayout.tsx";
 import { Profile } from "./pages/Profile/Profile.tsx";
 import { routerLoader } from "./pages/Home/routerLoader.tsx";
+import { Error } from "./pages/Error/Error.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -22,7 +23,7 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
-        loader: routerLoader
+        loader: routerLoader,
       },
       {
         loader: routerGuardLoader,
@@ -33,7 +34,7 @@ export const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <Navigate to={"home/student"} replace />
+                element: <Navigate to={"home/student"} replace />,
               },
               {
                 path: "home",
@@ -41,15 +42,15 @@ export const router = createBrowserRouter([
                 children: [
                   {
                     path: "student",
-                    Component: StudentList
+                    Component: StudentList,
                   },
                   {
                     path: "teacher",
-                    Component: TeacherList
-                  }
-                ]
-              }
-            ]
+                    Component: TeacherList,
+                  },
+                ],
+              },
+            ],
           },
           {
             path: "teacher",
@@ -57,13 +58,13 @@ export const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <Navigate to={"home"} replace />
+                element: <Navigate to={"home"} replace />,
               },
               {
                 path: "home",
-                Component: Teacher
-              }
-            ]
+                Component: Teacher,
+              },
+            ],
           },
           {
             path: "student",
@@ -71,13 +72,13 @@ export const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <Navigate to={"home"} replace />
+                element: <Navigate to={"home"} replace />,
               },
               {
                 path: "home",
-                Component: Student
-              }
-            ]
+                Component: Student,
+              },
+            ],
           },
           {
             path: "profile",
@@ -85,16 +86,20 @@ export const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <Navigate to={"home"} replace />
+                element: <Navigate to={"home"} replace />,
               },
               {
                 path: "home",
-                Component: Profile
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  }
+                Component: Profile,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: "*",
+        Component: Error,
+      },
+    ],
+  },
 ]);
