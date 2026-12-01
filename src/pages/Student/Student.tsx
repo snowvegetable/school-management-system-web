@@ -17,7 +17,7 @@ export function Student() {
   return (
     <div>
       <Container className={"mt-3 d-flex justify-content-center"}>
-        <Card>
+        <Card className={'w-50'}>
           <Card.Header>基本資料</Card.Header>
 
           <Card.Body>

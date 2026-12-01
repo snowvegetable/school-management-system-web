@@ -2,11 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
-import { Roles, type Role } from "../constants/roles";
+import { type Role } from "../constants/roles";
 
 export interface RolesData {
   id: string;
-  name: string;
+  name: Role;
   level: number;
 }
 
@@ -44,7 +44,7 @@ export interface EditUserDTO {
 }
 
 export async function login(data: LoginDTO) {
-  const response = await api.post("/auth/login", data);
+  const response = await api.post<{ roles: RolesData }>("/auth/login", data);
   return response.data;
 }
 
@@ -90,24 +90,18 @@ export async function deleteUser(userId: string) {
   return response.data;
 }
 
+export async function isLogin() {
+  const response = await api.post<{ isLogin: boolean }>(`auth/isLogin`);
+  return response.data;
+}
+
 export function useLogin() {
   const navigate = useNavigate();
 
   return useMutation({
     mutationFn: (data: LoginDTO) => login(data),
-    onSuccess: (response) => {
-      switch (response.roles.name as Role) {
-        case Roles.ADMIN:
-          navigate("/admin");
-          break;
-        case Roles.TEACHER:
-          navigate("/teacher");
-          break;
-        case Roles.STUDENT:
-          navigate("/student");
-          break;
-      }
-
+    onSuccess: () => {
+      navigate("/");
       toast.success("登入成功");
     },
     onError: () => {
@@ -185,5 +179,11 @@ export function useEditUser() {
     onError: () => {
       toast.error("編輯失敗");
     }
+  });
+}
+
+export function useIsLogin() {
+  return useMutation({
+    mutationFn: isLogin
   });
 }
