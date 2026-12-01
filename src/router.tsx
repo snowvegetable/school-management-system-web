@@ -10,6 +10,8 @@ import { TeacherLayout } from "./pages/Teacher/TeacherLayout.tsx";
 import { Teacher } from "./pages/Teacher/Teacher.tsx";
 import { Student } from "./pages/Student/Student.tsx";
 import { StudentLayout } from "./pages/Student/StudentLayout.tsx";
+import { ProfileLayout } from "./pages/Profile/ProfileLayout.tsx";
+import { Profile } from "./pages/Profile/Profile.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -69,6 +71,20 @@ export const router = createBrowserRouter([
               {
                 path: "home",
                 Component: Student
+              }
+            ]
+          },
+          {
+            path: "profile",
+            Component: ProfileLayout,
+            children: [
+              {
+                index: true,
+                element: <Navigate to={"home"} replace />
+              },
+              {
+                path: "home",
+                Component: Profile
               }
             ]
           }
