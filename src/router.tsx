@@ -12,13 +12,18 @@ import { Student } from "./pages/Student/Student.tsx";
 import { StudentLayout } from "./pages/Student/StudentLayout.tsx";
 import { ProfileLayout } from "./pages/Profile/ProfileLayout.tsx";
 import { Profile } from "./pages/Profile/Profile.tsx";
+import { routerLoader } from "./pages/Home/routerLoader.tsx";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: App,
     children: [
-      { index: true, Component: Home },
+      {
+        index: true,
+        Component: Home,
+        loader: routerLoader
+      },
       {
         loader: routerGuardLoader,
         children: [
