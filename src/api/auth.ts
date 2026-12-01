@@ -54,7 +54,7 @@ export async function logout() {
 }
 
 export async function userData() {
-  const response = await api.get("/auth/user");
+  const response = await api.get<{ user: UserData }>("/auth/user");
   return response.data;
 }
 

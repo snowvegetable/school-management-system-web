@@ -8,6 +8,8 @@ import StudentList from "./components/RolesList/StudentList";
 import TeacherList from "./components/RolesList/TeacherList";
 import { TeacherLayout } from "./pages/Teacher/TeacherLayout.tsx";
 import { Teacher } from "./pages/Teacher/Teacher.tsx";
+import { Student } from "./pages/Student/Student.tsx";
+import { StudentLayout } from "./pages/Student/StudentLayout.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -48,11 +50,25 @@ export const router = createBrowserRouter([
             children: [
               {
                 index: true,
-                element: <Navigate to={"home"} />
+                element: <Navigate to={"home"} replace />
               },
               {
                 path: "home",
                 Component: Teacher
+              }
+            ]
+          },
+          {
+            path: "student",
+            Component: StudentLayout,
+            children: [
+              {
+                index: true,
+                element: <Navigate to={"home"} replace />
+              },
+              {
+                path: "home",
+                Component: Student
               }
             ]
           }
